@@ -1,0 +1,461 @@
+/* Styles simples pour l'application DonSang */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Couleurs du thème clair (par défaut) */
+.app {
+  --fond: #f8fafc;
+  --surface: #ffffff;
+  --texte: #0f172a;
+  --gris: #64748b;
+  --bordure: #e2e8f0;
+  --rouge: #b91c1c;
+  --rouge-fonce: #991b1b;
+  --rouge-clair: #fee2e2;
+  --rouge-texte: #b91c1c;
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--fond);
+  color: var(--texte);
+}
+
+/* Couleurs du thème sombre (classe ajoutée par ThemeContext) */
+.app.dark {
+  --fond: #0f172a;
+  --surface: #1e293b;
+  --texte: #f1f5f9;
+  --gris: #94a3b8;
+  --bordure: #334155;
+  --rouge-clair: #450a0a;
+  --rouge-texte: #f87171;
+}
+
+.container {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+
+a {
+  color: var(--rouge-texte);
+}
+
+h1, h2, h3 {
+  margin-bottom: 10px;
+}
+
+.muted {
+  color: var(--gris);
+}
+
+.petit {
+  margin-top: 14px;
+  font-size: 0.9rem;
+}
+
+/* Barre de navigation */
+.navbar {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.navbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.navbar-brand {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--rouge-texte);
+  text-decoration: none;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.nav-link {
+  color: var(--texte);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  background-color: var(--fond);
+}
+
+.nav-link.active {
+  color: var(--rouge-texte);
+  font-weight: 700;
+}
+
+.nav-button {
+  background: none;
+  border: 1px solid var(--bordure);
+  color: var(--texte);
+  padding: 7px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* Pied de page */
+.footer {
+  border-top: 1px solid var(--bordure);
+  background-color: var(--surface);
+  padding: 18px 0;
+  text-align: center;
+  color: var(--gris);
+  font-size: 0.85rem;
+}
+
+/* Boutons */
+.btn-primary,
+.btn-secondaire,
+.btn-danger {
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: var(--rouge);
+  color: white;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--rouge-fonce);
+}
+
+.btn-secondaire {
+  background-color: var(--surface);
+  color: var(--texte);
+  border: 1px solid var(--bordure);
+}
+
+.btn-danger {
+  background-color: var(--surface);
+  color: var(--rouge-texte);
+  border: 1px solid var(--rouge);
+}
+
+.btn-lien,
+.btn-lien-danger {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--texte);
+}
+
+.btn-lien-danger {
+  color: var(--rouge-texte);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.lien {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Page d'accueil et 404 */
+.accueil {
+  text-align: center;
+  padding: 50px 0;
+}
+
+.accueil h1 {
+  font-size: 2.2rem;
+}
+
+.accueil p {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.accueil .actions {
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.titre-404 {
+  font-size: 5rem;
+  color: var(--rouge-texte);
+}
+
+/* Listes de cartes */
+.entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.filtres {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.filter-btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--bordure);
+  background: var(--surface);
+  color: var(--texte);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.filter-btn.active {
+  background: var(--rouge);
+  color: white;
+  border-color: var(--rouge);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.card h3 {
+  margin-top: 10px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background-color: var(--rouge-clair);
+  color: var(--rouge-texte);
+}
+
+.badge-gris {
+  background-color: var(--fond);
+  color: var(--gris);
+}
+
+/* Page de détail */
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.bloc {
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.bloc h1 {
+  margin-top: 10px;
+}
+
+.bloc p {
+  margin-bottom: 6px;
+}
+
+.liste {
+  list-style: none;
+  margin-bottom: 14px;
+}
+
+.liste-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--bordure);
+}
+
+/* Formulaires */
+.form-card {
+  max-width: 440px;
+  margin: 10px auto;
+  background: var(--surface);
+  padding: 26px;
+  border-radius: 12px;
+  border: 1px solid var(--bordure);
+}
+
+.form-card.large {
+  max-width: 580px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.form label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+
+.form button {
+  margin-top: 12px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--bordure);
+  background: var(--surface);
+  color: var(--texte);
+  font-size: 0.95rem;
+}
+
+.form-ligne {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.form-ligne input {
+  width: auto;
+  flex: 1;
+  min-width: 110px;
+}
+
+.erreur {
+  background: var(--rouge-clair);
+  color: var(--rouge-texte);
+  padding: 10px;
+  border-radius: 6px;
+  margin: 10px 0;
+}
+
+/* Carte donneur */
+.carte {
+  border: 2px solid var(--rouge);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.carte-numero {
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--gris);
+}
+
+.carte-groupe {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--rouge-texte);
+}
+
+/* Tableau admin */
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 16px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.table th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.cellule-actions {
+  white-space: nowrap;
+}
+
+.cellule-actions button + button {
+  margin-left: 14px;
+}
+
+/* Notification (toast) */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #166534;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
